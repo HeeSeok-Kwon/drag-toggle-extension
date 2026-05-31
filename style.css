@@ -1,0 +1,229 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f8fafc;
+  --panel-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --muted-2: #94a3b8;
+  --border: #e2e8f0;
+  --border-strong: #bfdbfe;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --primary-text: #1d4ed8;
+  --danger: #ef4444;
+  --delete-bg: #f1f5f9;
+  --switch-off: #cbd5e1;
+  --shadow: rgba(15, 23, 42, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --panel-bg: #1e293b;
+    --text: #e5e7eb;
+    --muted: #cbd5e1;
+    --muted-2: #94a3b8;
+    --border: #334155;
+    --border-strong: #2563eb;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: #172554;
+    --primary-text: #93c5fd;
+    --danger: #f87171;
+    --delete-bg: #334155;
+    --switch-off: #475569;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+}
+
+body {
+  width: 380px;
+  margin: 0;
+  font-family: Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.popup {
+  padding: 16px;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#addCurrentBtn {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  background: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#addCurrentBtn:hover {
+  background: var(--primary-hover);
+}
+
+.current-url {
+  margin: 12px 0 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-bg);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-all;
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.empty-message {
+  margin: 14px 0;
+  padding: 16px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--muted-2);
+  text-align: center;
+  font-size: 13px;
+  background: var(--panel-bg);
+}
+
+.url-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.url-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-bg);
+}
+
+.url-item.current {
+  border-color: var(--border-strong);
+  background: var(--primary-soft);
+}
+
+.url-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.url-text {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.url-text.active {
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.current-badge {
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+}
+
+.switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--switch-off);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: 0.2s;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+
+.switch input:checked + .slider {
+  background: var(--primary);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.delete-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--delete-bg);
+  font-size: 20px;
+  line-height: 26px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  color: #ffffff;
+  background: var(--danger);
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: var(--muted-2);
+  font-size: 12px;
+  text-align: center;
+}
